@@ -1,33 +1,73 @@
-# Self-Improving Skills
+<p align="center"><img src="assets/banner.png" alt="Self-Improving Skills: your AI assistant reviews its own work. A cartoon Davor crosses out old notes with a pencil." width="100%"></p>
 
-A skill for Claude Code that reviews a finished work session and updates the assistant's own playbook, so the same mistake is less likely to happen twice.
+<p align="center"><b><a href="https://davor.cukeric.com/projects/self-improving-skills">Full write-up</a></b> &nbsp;·&nbsp; <a href="#the-loop">The loop</a> &nbsp;·&nbsp; <a href="#install-it">Install it</a> &nbsp;·&nbsp; <a href="#licence">Licence</a></p>
 
-Run `/self-improve` at the end of a session. It then works through five steps:
+Most AI assistants make the same mistake on Tuesday that you corrected on Monday.
 
-1. **Look back.** What was built, what broke, what had to be corrected.
-2. **Find the gaps.** What did the session need that no skill covered?
-3. **Check what exists.** Are the current skills still right? It searches the web for changes.
-4. **Make the change.** Update a skill, add one, or propose removing one.
-5. **Report.** List every change and the reason for it, for you to review.
+This is a skill for [Claude Code](https://www.claude.com/product/claude-code) that fixes the habit. At the end of a session you type `/self-improve`. It looks back at the work, checks what it knows and updates its own playbook.
 
-Two rules do most of the work:
+## The loop
 
-- **A lesson has to land where it will be read.** Each one must name the file or hook that will load it next time. A note nobody opens doesn't count.
-- **A repeat outranks anything new.** If a problem comes back, the earlier fix failed, so it moves to something stronger, such as an automatic check.
+```mermaid
+flowchart LR
+    A["1. Look back<br/>at the session"] --> B["2. Find<br/>the gaps"] --> C["3. Check facts<br/>on the web"] --> D["4. Update<br/>the playbook"] --> E["5. Report<br/>to you"]
+    E -. "next session" .-> A
+    classDef sky fill:#a9c9f0,stroke:#15171c,color:#15171c
+    classDef sun fill:#f5c65b,stroke:#15171c,color:#15171c
+    classDef ink fill:#18264f,stroke:#15171c,color:#fff
+    class A,B sky
+    class C,D sun
+    class E ink
+```
 
-It never deletes a skill without asking, and never loosens a security rule without a documented reason.
+| Step | What it does |
+|---|---|
+| **Look back** | What was built, what broke and what you had to correct |
+| **Find the gaps** | What did the session need that no skill covered? |
+| **Check facts** | Are the current notes still right? It searches for new versions and security notices |
+| **Update** | Fixes a skill, adds one or suggests removing one |
+| **Report** | Lists every change and the reason, for you to review |
 
-## Install
+## Two ideas that make it work
+
+> **A lesson has to land where it will be read.**
+> Each one names the file or the automatic check that will bring it up next time. A note nobody opens doesn’t count.
+
+> **A repeat outranks anything new.**
+> If a problem comes back, the first fix failed. It moves to something stronger, such as a check that runs by itself.
+
+## What it won’t do
+
+- Delete a skill without asking you
+- Loosen a security rule without a written reason
+- Change anything without telling you
+
+## Install it
 
 ```bash
 git clone https://github.com/cukeric/self-improving-skills.git
+mkdir -p ~/.claude/skills
 cp -r self-improving-skills/skill-self-improving ~/.claude/skills/
 ```
 
-The skill names such as `enterprise-backend` in the text are examples from my own library. Yours can be called anything.
+Then, at the end of a working session:
 
-`skill-performance.example.tsv` shows the format of the running log. Keep your real log private: it fills up with details of your work.
+```
+/self-improve
+```
+
+## What’s in the folder
+
+| File | What it’s for |
+|---|---|
+| [`SKILL.md`](skill-self-improving/SKILL.md) | The process, start to finish |
+| [`references/`](skill-self-improving/references) | A guide for each step |
+| [`skill-performance.example.tsv`](skill-performance.example.tsv) | A sample of the running log |
+
+Names such as `enterprise-backend` in the text are examples from my own library. Yours can be called anything.
+
+**Keep your real log private.** It fills up with details of your work, so the `.gitignore` here already leaves it out.
 
 ## Licence
 
-MIT. Copyright (c) 2026 [Davor Cukeric](https://davor.cukeric.com).
+[MIT](LICENSE), copyright © 2026 [Davor Cukeric](https://davor.cukeric.com). The banner drawing is mine and isn’t part of that licence.
